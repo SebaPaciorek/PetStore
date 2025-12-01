@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -40,6 +41,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -69,4 +71,19 @@ dependencies {
     // Hilt testing
     androidTestImplementation(libs.hilt.android.testing)
     kspAndroidTest(libs.hilt.android.compiler)
+
+    // Serialization
+    implementation(libs.kotlinx.serialization)
+
+    // OkHttp
+    implementation(platform(libs.okhttp.bom))
+    implementation(libs.okhttp.loggingInterceptor)
+    implementation(libs.okhttp.core)
+
+    // Retrofit
+    implementation(libs.retrofit.converterGson)
+    implementation(libs.retrofit.converter.kotlinx.serialization)
+    implementation(libs.retrofit.core)
+
+    implementation(libs.timber)
 }

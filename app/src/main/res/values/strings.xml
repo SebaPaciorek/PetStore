@@ -1,3 +1,25 @@
 <resources>
     <string name="app_name">PetStore</string>
+
+    <string name="post_pet_title">POST /pet</string>
+    <string name="post_pet_description">Add a new pet to the store</string>
+    <string name="pet_name_label">Pet Name</string>
+    <string name="pet_status_label">Pet Status (e.g., available)</string>
+    <string name="adding_pet_button">Adding Pet…</string>
+    <string name="add_pet_button">Add Pet</string>
+
+    <string name="get_pet_title">GET /pet/{petId}</string>
+    <string name="get_pet_description">Find pet by ID</string>
+    <string name="pet_id_label">Pet ID</string>
+    <string name="getting_pet_button">Getting Pet…</string>
+    <string name="get_pet_button">Get Pet</string>
+
+    <string name="delete_pet_title">DELETE /pet/{petId}</string>
+    <string name="delete_pet_description">Deletes a pet</string>
+    <string name="deleting_pet_button">Deleting Pet…</string>
+    <string name="delete_pet_button">Delete Pet</string>
+
+    <string name="response_title">Response</string>
+    <string name="response_success">Success: %1$s</string>
+    <string name="response_error">Error: %s</string>
 </resources>
