@@ -59,19 +59,19 @@ fun PetStoreScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            item {
+            item(key = "add_pet_section") {
                 AddPetSection(
                     uiState = uiState,
                     onUserEvent = onUserEvent
                 )
             }
-            item {
+            item(key = "get_pet_section") {
                 GetPetSection(
                     uiState = uiState,
                     onUserEvent = onUserEvent
                 )
             }
-            item {
+            item(key = "delete_pet_section") {
                 DeletePetSection(
                     uiState = uiState,
                     onUserEvent = onUserEvent

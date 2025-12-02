@@ -56,10 +56,15 @@ class MainViewModel @Inject constructor(
             }
             .onStart {
                 _uiState.update {
-                    it.copy(isAddingPet = true, addPetResult = null, errorMessage = null)
+                    it.copy(
+                        isAddingPet = true,
+                        addPetResult = null,
+                        errorMessage = null
+                    )
                 }
+            }.onCompletion {
+                _uiState.update { it.copy(isAddingPet = false) }
             }
-            .onCompletion { _uiState.update { it.copy(isAddingPet = false) } }
             .catch { exception ->
                 _uiState.update {
                     it.copy(errorMessage = exception.message)
@@ -77,10 +82,19 @@ class MainViewModel @Inject constructor(
             }
             .onStart {
                 _uiState.update {
-                    it.copy(isDeletingPet = true, deletePetResult = null, errorMessage = null)
+                    it.copy(
+                        isDeletingPet = true,
+                        deletePetResult = null,
+                        errorMessage = null
+                    )
                 }
             }
             .onCompletion { _uiState.update { it.copy(isDeletingPet = false) } }
+            .catch { exception ->
+                _uiState.update {
+                    it.copy(errorMessage = exception.message)
+                }
+            }
             .launchIn(viewModelScope)
     }
 
@@ -93,10 +107,19 @@ class MainViewModel @Inject constructor(
             }
             .onStart {
                 _uiState.update {
-                    it.copy(isGettingPet = true, getPetResult = null, errorMessage = null)
+                    it.copy(
+                        isGettingPet = true,
+                        getPetResult = null,
+                        errorMessage = null
+                    )
                 }
             }
             .onCompletion { _uiState.update { it.copy(isGettingPet = false) } }
+            .catch { exception ->
+                _uiState.update {
+                    it.copy(errorMessage = exception.message)
+                }
+            }
             .launchIn(viewModelScope)
     }
 
